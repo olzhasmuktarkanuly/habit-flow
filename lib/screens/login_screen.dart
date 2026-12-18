@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../blocs/auth/auth_cubit.dart';
 import '../blocs/auth/auth_state.dart';
-import '../services/auth_service.dart';
 import 'register_screen.dart';
 import 'root_screen.dart';
 
@@ -130,12 +129,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: () => context.read<AuthCubit>().continueAsGuest(),
                     icon: const Icon(Icons.person_outline),
                     label: const Text('Продолжить без аккаунта'),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Демо-вход: ${AuthService.demoEmail} / ${AuthService.demoPassword}',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12.5, color: scheme.outline),
                   ),
                 ],
               ),

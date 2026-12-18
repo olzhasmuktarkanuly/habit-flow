@@ -19,7 +19,7 @@ class AuthService {
 
   const AuthService(this._secure);
 
-  static const String demoEmail = 'demo@habitflow.kz';
+  static const String demoEmail = 'student@narxoz.kz';
   static const String demoPassword = '123456';
 
   Future<AppUser> signIn(String email, String password) async {
@@ -28,7 +28,7 @@ class AuthService {
       throw const AuthFailure('Введите email и пароль');
     }
     if (cleanEmail == demoEmail && password == demoPassword) {
-      return AppUser(email: cleanEmail, displayName: 'Demo');
+      return AppUser(email: cleanEmail, displayName: 'Student');
     }
     final accounts = await _secure.readAccounts();
     final account = accounts[cleanEmail];
@@ -65,7 +65,7 @@ class AuthService {
   /// Пользователь по email (для восстановления сессии после перезапуска).
   Future<AppUser> userFor(String email) async {
     if (email == demoEmail) {
-      return const AppUser(email: demoEmail, displayName: 'Demo');
+      return const AppUser(email: demoEmail, displayName: 'Student');
     }
     final accounts = await _secure.readAccounts();
     final account = accounts[email];
