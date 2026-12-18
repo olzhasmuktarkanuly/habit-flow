@@ -1,108 +1,108 @@
-# Habit Flow — трекер привычек и тренировок (iOS)
+# Habit Flow — Habit & Workout Tracker (iOS)
 
-Финальный проект по дисциплине **Mobile Development (RMPFlutter 3301)**, Университет Нархоз.
-Приложение на Flutter: привычки и тренировки, серии и тепловая карта, прогноз погоды для
-тренировок по REST API (Open-Meteo), **уровни, XP и награды**, офлайн-хранение.
+Final project for **Mobile Development (RMPFlutter 3301)**, Narxoz University.
+A Flutter app for habits and workouts: streaks and a heatmap, a workout weather forecast
+from a REST API (Open-Meteo), **levels, XP and achievements**, and offline persistence.
 
-## Скриншоты
+## Screenshots
 
-| Сегодня | Привычка | Статистика | Тренировка |
+| Today | Habit | Statistics | Workout |
 |---|---|---|---|
-| ![](docs/screenshots/today.png) | ![](docs/screenshots/detail.png) | ![](docs/screenshots/stats.png) | ![](docs/screenshots/training.png) |
+| <img src="docs/screenshots/today.png" width="200"> | <img src="docs/screenshots/detail.png" width="200"> | <img src="docs/screenshots/stats.png" width="200"> | <img src="docs/screenshots/training.png" width="200"> |
 
-| Ошибка + Retry | Награды | Тёмная тема | Профиль |
+| Error + Retry | Rewards | Dark Theme | Profile |
 |---|---|---|---|
-| ![](docs/screenshots/error.png) | ![](docs/screenshots/rewards.png) | ![](docs/screenshots/dark.png) | ![](docs/screenshots/profile.png) |
+| <img src="docs/screenshots/error.png" width="200"> | <img src="docs/screenshots/rewards.png" width="200"> | <img src="docs/screenshots/dark.png" width="200"> | <img src="docs/screenshots/profile.png" width="200"> |
 
-## Особенность: уровни, XP и награды
+## Special Feature: Levels, XP and Achievements
 
-| Действие | XP |
+| Action | XP |
 |---|---|
-| Привычка выполнена | +10 |
-| Тренировка выполнена | +15 |
-| Каждые 7 дней подряд в лучшей серии | +50 |
+| Habit completed | +10 |
+| Workout completed | +15 |
+| Every 7 days in a row in the best streak | +50 |
 
-Уровни: 2 — 100 XP, 3 — 300 XP, 4 — 600 XP, 5 — 1000 XP (формула `50·N·(N−1)`).
+Levels: 2 — 100 XP, 3 — 300 XP, 4 — 600 XP, 5 — 1000 XP (formula `50·N·(N−1)`).
 
-| Награда | Условие |
+| Achievement | Condition |
 |---|---|
-| Первый шаг | 1 отметка |
-| Неделя без пропусков | серия 7 дней |
-| Спортсмен | 10 тренировок |
-| Привычка сформирована | серия 21 день |
-| Сотня | 100 отметок |
-| Мастер привычек | уровень 5 |
+| First Step | 1 check-in |
+| A Week Without Gaps | 7-day streak |
+| Athlete | 10 workouts |
+| Habit Formed | 21-day streak |
+| Hundred | 100 check-ins |
+| Habit Master | reach level 5 |
 
-Когда открывается награда, появляется сообщение «Новая награда!» и растёт бейдж вкладки.
-Расчёт — чистая функция `PlayerProgress.calculate` (`lib/models/player_progress.dart`), покрыта тестами.
+When an achievement unlocks, a "New reward!" message appears and the tab badge grows.
+The calculation is a pure function `PlayerProgress.calculate` (`lib/models/player_progress.dart`) covered by unit tests.
 
-## Экраны
+## Screens
 
-| Экран | Что делает |
+| Screen | What it does |
 |---|---|
-| Вход / регистрация | Форма с валидацией, аккаунты и токен в зашифрованном хранилище, вход гостем |
-| Сегодня | Прогресс дня, поиск с debounce, отметка привычек, бейдж «осталось» на вкладке |
-| Привычка | Hero-анимация иконки, текущая и лучшая серия, тепловая карта 12 недель |
-| Новая привычка | Название, тип (привычка/тренировка), иконка, цвет |
-| Статистика | Итоги, карусель `PageView` (неделя / 12 недель), серии по привычкам |
-| Тренировка (REST) | Open-Meteo: загрузка → прогноз → ошибка с **Retry**, Pull-to-Refresh, офлайн-кеш |
-| Награды | Уровень, XP, достижения |
-| Профиль | Тёмная тема, пример данных, удаление, выход |
+| Login / Sign up | Validated forms, accounts and token in encrypted storage, guest mode |
+| Today | Daily progress, debounced search, habit check-ins, "remaining" badge on the tab |
+| Habit | Hero icon animation, current and best streak, 12-week heatmap |
+| New Habit | Name, type (habit / workout), icon, color |
+| Statistics | Totals, `PageView` carousel (week / 12 weeks), streaks per habit |
+| Workout (REST) | Open-Meteo: Loading → Forecast → Error with **Retry**, Pull-to-Refresh, offline cache |
+| Rewards | Level, XP, achievements |
+| Profile | Dark mode, sample data, reset, log out |
 
-## Архитектура
+## Architecture
 
 ```
 lib/
-├── main.dart        # чтение диска и сессии ДО runApp, MultiProvider + MultiBlocProvider
+├── main.dart        # loads disk data and session BEFORE runApp, MultiProvider + MultiBlocProvider
 ├── models/          # Habit, HourForecast, Achievement, PlayerProgress, City, AppUser
 ├── providers/       # ThemeProvider (ChangeNotifier)
 ├── blocs/
 │   ├── auth/        # AuthCubit
-│   └── habits/      # HabitsBloc + события + состояние
-├── services/        # HTTP API, SharedPreferences, secure storage, авторизация, deep links
-├── screens/         # экраны
-├── widgets/         # тепловая карта, карточки, плитки
-├── utils/           # даты, серии, анализ прогноза
-└── theme/           # светлая и тёмная тема
+│   └── habits/      # HabitsBloc + events + state
+├── services/        # HTTP API, SharedPreferences, secure storage, auth, deep links
+├── screens/         # app screens
+├── widgets/         # heatmap, cards, tiles
+├── utils/           # dates, streaks, forecast analysis
+└── theme/           # light and dark themes
 ```
 
-## Где что в коде (для защиты)
+## Where to Find Things in the Code
 
-| Требование | Файл |
+| Requirement | File |
 |---|---|
-| `emit` с новым состоянием, глубокая копия Map | `blocs/habits/habits_bloc.dart` → `_onToggle`, `_update` |
+| `emit` with a new state, deep copy of the Map | `blocs/habits/habits_bloc.dart` → `_onToggle`, `_update` |
 | `notifyListeners()` | `providers/theme_provider.dart` |
-| `watch` в build / `read` в нажатиях | `screens/root_screen.dart` (бейдж), `screens/today_screen.dart` |
+| `watch` in build / `read` in callbacks | `screens/root_screen.dart` (badge), `screens/today_screen.dart` |
 | `(json[...] as num).toDouble()` | `models/hour_forecast.dart` → `HourForecast.fromJson` |
 | `try/catch`, `SocketException`, Retry | `services/weather_api_service.dart`, `screens/training_screen.dart` |
-| Тема и данные до `runApp()` | `main.dart` |
-| Кеш на диск через `jsonEncode` | `services/storage_service.dart` |
-| Токен в Keychain / KeyStore | `services/secure_storage_service.dart` |
+| Theme and data loaded before `runApp()` | `main.dart` |
+| Disk cache via `jsonEncode` | `services/storage_service.dart` |
+| Token in Keychain / KeyStore | `services/secure_storage_service.dart` |
 
-## Зависимости
+## Dependencies
 
-| Пакет | Зачем |
+| Package | Purpose |
 |---|---|
-| provider | ThemeProvider, внедрение сервисов |
-| flutter_bloc, equatable | BLoC и сравнение состояний |
-| http | REST API погоды (Open-Meteo) |
-| shared_preferences | привычки, отметки, тема, кеш прогноза (JSON) |
-| flutter_secure_storage | токен сессии и аккаунты в зашифрованном виде |
+| provider | ThemeProvider, dependency injection |
+| flutter_bloc, equatable | BLoC and state comparison |
+| http | weather REST API (Open-Meteo) |
+| shared_preferences | habits, check-ins, theme, forecast cache (JSON) |
+| flutter_secure_storage | encrypted session token and accounts |
 | app_links | deep link `habitflow://habit/{id}` |
-| flutter_native_splash, flutter_launcher_icons, flutter_lints (dev) | splash, иконка, анализатор |
+| flutter_native_splash, flutter_launcher_icons, flutter_lints (dev) | splash screen, app icon, linter |
 
-## Бонусы
+## Bonus Features
 
-- `flutter_secure_storage`: токен и аккаунты в Keychain / KeyStore
-- Deep link `habitflow://habit/{id}` открывает карточку привычки
-- Поиск с debounce 300 мс на экране «Сегодня»
-- Своя иконка и splash
+- `flutter_secure_storage`: token and accounts in Keychain / KeyStore
+- Deep link `habitflow://habit/{id}` opens the habit card
+- Real-time search with 300 ms debounce on the Today screen
+- Custom app icon and splash screen
 
 ```bash
 adb shell am start -a android.intent.action.VIEW -d "habitflow://habit/demo_water"
 ```
 
-## Запуск
+## Getting Started
 
 ```bash
 flutter pub get
@@ -110,16 +110,16 @@ dart run flutter_launcher_icons
 dart run flutter_native_splash:create
 flutter run
 flutter test
-flutter build apk --release   # для показа на Android-телефоне
+flutter build apk --release   # for demo on an Android phone
 ```
 
-Сборка под iPhone — на Mac (Xcode). Демо-вход: `demo@habitflow.kz` / `123456`, или «Продолжить без аккаунта».
+iOS builds require a Mac with Xcode. Demo account: `student@narxoz.kz` / `123456`, or "Продолжить без аккаунта" (continue as guest).
 
-## Демо (3 минуты)
+## Demo (3 minutes)
 
-1. Вход → Профиль → «Загрузить пример за 3 недели» → «Награды»: уровень 4, открыты 2 награды за серии.
-2. «Сегодня»: отметить привычку → бейдж на вкладке уменьшился сразу.
-3. Открыть привычку (Hero) → тепловая карта; «Статистика» → листать `PageView`.
-4. «Тренировка»: прогноз; включить авиарежим → сменить город → ошибка → выключить → Retry.
-5. Профиль → тёмная тема.
-6. Полностью закрыть приложение и открыть снова: вход, тема и привычки на месте.
+1. Log in → Profile → "Загрузить пример за 3 недели" (load a 3-week sample) → Rewards: level 4, two streak achievements unlocked.
+2. Today: check a habit → the tab badge decreases instantly.
+3. Open a habit (Hero) → heatmap; Statistics → swipe the `PageView`.
+4. Workout: forecast loads; turn on airplane mode → change the city → error; turn it off → Retry.
+5. Profile → dark mode.
+6. Fully close the app and reopen it: login, theme and habits are restored.
